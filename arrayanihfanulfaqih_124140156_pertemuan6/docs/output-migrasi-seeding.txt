@@ -1,0 +1,26 @@
+(venv) $ alembic -c development.ini upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 7eb66f3712d6, create mahasiswa table
+INFO  [alembic.runtime.migration] Running upgrade 7eb66f3712d6 -> 4e4b4bde2490, create matakuliah table
+(venv) $ python -m pyramid_mahasiswa.scripts.initialize_db development.ini
+Berhasil memasukkan 6 data seeding awal (mahasiswa & matakuliah)!
+(venv) $ alembic -c development.ini current
+4e4b4bde2490 (head)
+$ psql -U pyramid_user -d pyramid_mahasiswa -c "\dt" -c "SELECT * FROM matakuliah;"
+                List of relations
+ Schema |      Name       | Type  |    Owner     
+--------+-----------------+-------+--------------
+ public | alembic_version | table | pyramid_user
+ public | mahasiswa       | table | pyramid_user
+ public | matakuliah      | table | pyramid_user
+(3 rows)
+
+ id | kode_mk |           nama_mk           | sks | semester 
+----+---------+-----------------------------+-----+----------
+  1 | IF2110  | Algoritma dan Struktur Data |   3 |        3
+  2 | IF3140  | Basis Data                  |   3 |        5
+  3 | IF3028  | Pengembangan Aplikasi Web   |   3 |        5
+  4 | IF2230  | Sistem Operasi              |   4 |        4
+(4 rows)
+

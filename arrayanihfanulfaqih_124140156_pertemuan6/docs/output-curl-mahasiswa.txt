@@ -1,0 +1,29 @@
+################ MAHASISWA ################
+$ curl -X GET http://localhost:6543/api/mahasiswa
+{"mahasiswas": [{"id": 1, "nim": "12345", "nama": "Budi Santoso", "jurusan": "Teknik Informatika", "tanggal_lahir": "2000-05-15", "alamat": "Jl. Merdeka No. 123, Bandung"}, {"id": 2, "nim": "54321", "nama": "Siti Aminah", "jurusan": "Sistem Informasi", "tanggal_lahir": "2001-08-22", "alamat": "Jl. Mawar No. 45, Jakarta"}]}
+>> HTTP 200
+
+$ curl -X GET http://localhost:6543/api/mahasiswa/1
+{"mahasiswa": {"id": 1, "nim": "12345", "nama": "Budi Santoso", "jurusan": "Teknik Informatika", "tanggal_lahir": "2000-05-15", "alamat": "Jl. Merdeka No. 123, Bandung"}}
+>> HTTP 200
+
+$ curl -X POST http://localhost:6543/api/mahasiswa -H "Content-Type: application/json" -d '{"nim": "67890", "nama": "Ahmad Fadli", "jurusan": "Teknik Elektro", "tanggal_lahir": "2001-11-05", "alamat": "Jl. Mawar No. 10, Surabaya"}'
+{"success": true, "mahasiswa": {"id": 3, "nim": "67890", "nama": "Ahmad Fadli", "jurusan": "Teknik Elektro", "tanggal_lahir": "2001-11-05", "alamat": "Jl. Mawar No. 10, Surabaya"}}
+>> HTTP 200
+
+$ curl -X POST http://localhost:6543/api/mahasiswa -H "Content-Type: application/json" -d '{"nama": "Mahasiswa Tanpa NIM", "jurusan": "Informatika"}'
+{"error":"Field nim wajib diisi!"}
+>> HTTP 400
+
+$ curl -X PUT http://localhost:6543/api/mahasiswa/1 -H "Content-Type: application/json" -d '{"jurusan": "Informatika Medis", "alamat": "Jl. Dipati Ukur No. 88, Bandung"}'
+{"success": true, "mahasiswa": {"id": 1, "nim": "12345", "nama": "Budi Santoso", "jurusan": "Informatika Medis", "tanggal_lahir": "2000-05-15", "alamat": "Jl. Dipati Ukur No. 88, Bandung"}}
+>> HTTP 200
+
+$ curl -X DELETE http://localhost:6543/api/mahasiswa/3
+{"success": true, "message": "Mahasiswa dengan ID 3 berhasil dihapus"}
+>> HTTP 200
+
+$ curl -X GET http://localhost:6543/api/mahasiswa/3
+{"error":"Mahasiswa dengan ID 3 tidak ditemukan"}
+>> HTTP 404
+

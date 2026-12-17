@@ -1,0 +1,140 @@
+################ BOOKS ################
+$ curl -X GET http://localhost:6543/api/v1/books?author_id=2
+[
+    {
+        "id": 3,
+        "title": "Bumi",
+        "isbn": "978-602-03-0112-9",
+        "published_year": 2014,
+        "price": 105000.0,
+        "stock": 20,
+        "is_active": true,
+        "author_id": 2,
+        "author": {
+            "id": 2,
+            "name": "Tere Liye"
+        },
+        "created_at": "2026-12-17T22:39:37.187533+00:00",
+        "updated_at": "2026-12-17T22:39:37.187535+00:00"
+    },
+    {
+        "id": 4,
+        "title": "Hujan",
+        "isbn": "978-602-03-2478-4",
+        "published_year": 2016,
+        "price": 98000.0,
+        "stock": 0,
+        "is_active": true,
+        "author_id": 2,
+        "author": {
+            "id": 2,
+            "name": "Tere Liye"
+        },
+        "created_at": "2026-12-17T22:39:37.189704+00:00",
+        "updated_at": "2026-12-17T22:39:37.189707+00:00"
+    }
+]
+>> HTTP 200
+
+$ curl -X POST http://localhost:6543/api/v1/books -H "Content-Type: application/json" -d '{"title": "Pulang", "isbn": "978-602-03-1880-6", "published_year": 2015, "price": 99000, "stock": 8, "author_id": 2}'
+{
+    "id": 6,
+    "title": "Pulang",
+    "isbn": "978-602-03-1880-6",
+    "published_year": 2015,
+    "price": 99000.0,
+    "stock": 8,
+    "is_active": true,
+    "author_id": 2,
+    "author": {
+        "id": 2,
+        "name": "Tere Liye"
+    },
+    "created_at": "2026-12-17T22:39:51.148362+00:00",
+    "updated_at": "2026-12-17T22:39:51.148367+00:00"
+}
+>> HTTP 201
+
+$ curl -X POST http://localhost:6543/api/v1/books -H "Content-Type: application/json" -d '{"title": "", "isbn": "123", "price": 0, "stock": -3, "author_id": 2}'
+{"errors":{"title":["Length must be between 1 and 200."],"isbn":["Length must be between 10 and 17.","ISBN harus 10 atau 13 digit (boleh dengan tanda hubung)."],"price":["Must be greater than or equal to 0.01."],"stock":["Must be greater than or equal to 0."]}}
+>> HTTP 400
+
+$ curl -X POST http://localhost:6543/api/v1/books -H "Content-Type: application/json" -d '{"title": "Tanpa Penulis", "isbn": "9786020000000", "price": 50000, "author_id": 99}'
+{"errors":{"author_id":["Author with id 99 does not exist"]}}
+>> HTTP 400
+
+$ curl -X POST http://localhost:6543/api/v1/books -H "Content-Type: application/json" -d '{"title": "Duplikat", "isbn": "978-979-3062-79-1", "price": 50000, "author_id": 1}'
+{"errors":{"isbn":["Book with this ISBN already exists"]}}
+>> HTTP 400
+
+$ curl -X GET http://localhost:6543/api/v1/books/6
+{
+    "id": 6,
+    "title": "Pulang",
+    "isbn": "978-602-03-1880-6",
+    "published_year": 2015,
+    "price": 99000.0,
+    "stock": 8,
+    "is_active": true,
+    "author_id": 2,
+    "author": {
+        "id": 2,
+        "name": "Tere Liye"
+    },
+    "created_at": "2026-12-17T22:39:51.148362+00:00",
+    "updated_at": "2026-12-17T22:39:51.148367+00:00"
+}
+>> HTTP 200
+
+$ curl -X PUT http://localhost:6543/api/v1/books/6 -H "Content-Type: application/json" -d '{"price": 89000, "stock": 10}'
+{
+    "id": 6,
+    "title": "Pulang",
+    "isbn": "978-602-03-1880-6",
+    "published_year": 2015,
+    "price": 89000.0,
+    "stock": 10,
+    "is_active": true,
+    "author_id": 2,
+    "author": {
+        "id": 2,
+        "name": "Tere Liye"
+    },
+    "created_at": "2026-12-17T22:39:51.148362+00:00",
+    "updated_at": "2026-12-17T22:39:51.868128+00:00"
+}
+>> HTTP 200
+
+$ curl -X PUT http://localhost:6543/api/v1/books/6 -H "Content-Type: application/json" -d '{"isbn": "9780000000000"}'
+{"errors":{"isbn":["Unknown field."]}}
+>> HTTP 400
+
+$ curl -X DELETE http://localhost:6543/api/v1/books/6
+
+>> HTTP 204
+
+$ curl -X GET http://localhost:6543/api/v1/books/6
+{"errors":{"book":["Book with id 6 not found"]}}
+>> HTTP 404
+
+$ curl -X GET http://localhost:6543/api/v1/books?search=laskar
+[
+    {
+        "id": 1,
+        "title": "Laskar Pelangi",
+        "isbn": "978-979-3062-79-1",
+        "published_year": 2005,
+        "price": 95000.0,
+        "stock": 12,
+        "is_active": true,
+        "author_id": 1,
+        "author": {
+            "id": 1,
+            "name": "Andrea Hirata"
+        },
+        "created_at": "2026-12-17T22:39:37.181604+00:00",
+        "updated_at": "2026-12-17T22:39:37.181607+00:00"
+    }
+]
+>> HTTP 200
+

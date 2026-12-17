@@ -1,0 +1,144 @@
+################ AUTHORS ################
+$ curl -X GET http://localhost:6543/api/v1/authors
+[
+    {
+        "id": 1,
+        "name": "Andrea Hirata",
+        "email": "andrea.hirata@example.com",
+        "bio": "Penulis tetralogi Laskar Pelangi.",
+        "book_count": 2,
+        "created_at": "2026-12-17T22:39:37.175752+00:00",
+        "updated_at": "2026-12-17T22:39:37.175757+00:00"
+    },
+    {
+        "id": 3,
+        "name": "Robert C. Martin",
+        "email": "uncle.bob@example.com",
+        "bio": "Software engineer, penulis Clean Code.",
+        "book_count": 1,
+        "created_at": "2026-12-17T22:39:37.191375+00:00",
+        "updated_at": "2026-12-17T22:39:37.191377+00:00"
+    },
+    {
+        "id": 2,
+        "name": "Tere Liye",
+        "email": "tere.liye@example.com",
+        "bio": "Penulis novel populer Indonesia.",
+        "book_count": 2,
+        "created_at": "2026-12-17T22:39:37.185921+00:00",
+        "updated_at": "2026-12-17T22:39:37.185923+00:00"
+    }
+]
+>> HTTP 200
+
+$ curl -X POST http://localhost:6543/api/v1/authors -H "Content-Type: application/json" -d '{"name": "Dee Lestari", "email": "dee@example.com", "bio": "Penulis Supernova"}'
+{
+    "id": 4,
+    "name": "Dee Lestari",
+    "email": "dee@example.com",
+    "bio": "Penulis Supernova",
+    "book_count": 0,
+    "created_at": "2026-12-17T22:39:50.150074+00:00",
+    "updated_at": "2026-12-17T22:39:50.150081+00:00"
+}
+>> HTTP 201
+
+$ curl -X POST http://localhost:6543/api/v1/authors -H "Content-Type: application/json" -d '{"name": "X", "email": "bukan-email"}'
+{"errors":{"name":["Length must be between 2 and 100."],"email":["Not a valid email address."]}}
+>> HTTP 400
+
+$ curl -X POST http://localhost:6543/api/v1/authors -H "Content-Type: application/json" -d '{"name": "Dee Lagi", "email": "DEE@example.com"}'
+{"errors":{"email":["Author with this email already exists"]}}
+>> HTTP 400
+
+$ curl -X GET http://localhost:6543/api/v1/authors/1
+{
+    "id": 1,
+    "name": "Andrea Hirata",
+    "email": "andrea.hirata@example.com",
+    "bio": "Penulis tetralogi Laskar Pelangi.",
+    "book_count": 2,
+    "created_at": "2026-12-17T22:39:37.175752+00:00",
+    "updated_at": "2026-12-17T22:39:37.175757+00:00",
+    "books": [
+        {
+            "id": 1,
+            "title": "Laskar Pelangi",
+            "isbn": "978-979-3062-79-1",
+            "published_year": 2005,
+            "price": 95000.0,
+            "stock": 12
+        },
+        {
+            "id": 2,
+            "title": "Sang Pemimpi",
+            "isbn": "978-979-3062-92-0",
+            "published_year": 2006,
+            "price": 85000.0,
+            "stock": 7
+        }
+    ]
+}
+>> HTTP 200
+
+$ curl -X PUT http://localhost:6543/api/v1/authors/4 -H "Content-Type: application/json" -d '{"bio": "Penulis seri Supernova dan Perahu Kertas"}'
+{
+    "id": 4,
+    "name": "Dee Lestari",
+    "email": "dee@example.com",
+    "bio": "Penulis seri Supernova dan Perahu Kertas",
+    "book_count": 0,
+    "created_at": "2026-12-17T22:39:50.150074+00:00",
+    "updated_at": "2026-12-17T22:39:50.495550+00:00"
+}
+>> HTTP 200
+
+$ curl -X GET http://localhost:6543/api/v1/authors/1/books
+[
+    {
+        "id": 1,
+        "title": "Laskar Pelangi",
+        "isbn": "978-979-3062-79-1",
+        "published_year": 2005,
+        "price": 95000.0,
+        "stock": 12,
+        "is_active": true,
+        "author_id": 1,
+        "author": {
+            "id": 1,
+            "name": "Andrea Hirata"
+        },
+        "created_at": "2026-12-17T22:39:37.181604+00:00",
+        "updated_at": "2026-12-17T22:39:37.181607+00:00"
+    },
+    {
+        "id": 2,
+        "title": "Sang Pemimpi",
+        "isbn": "978-979-3062-92-0",
+        "published_year": 2006,
+        "price": 85000.0,
+        "stock": 7,
+        "is_active": true,
+        "author_id": 1,
+        "author": {
+            "id": 1,
+            "name": "Andrea Hirata"
+        },
+        "created_at": "2026-12-17T22:39:37.184277+00:00",
+        "updated_at": "2026-12-17T22:39:37.184279+00:00"
+    }
+]
+>> HTTP 200
+
+$ curl -X DELETE http://localhost:6543/api/v1/authors/1
+{"errors":{"author":["Author still has 2 active book(s); delete or move them first"]}}
+>> HTTP 409
+
+$ curl -X DELETE http://localhost:6543/api/v1/authors/4
+
+>> HTTP 204
+
+$ curl -X GET http://localhost:6543/api/v1/authors/4
+{"errors":{"author":["Author with id 4 not found"]}}
+>> HTTP 404
+

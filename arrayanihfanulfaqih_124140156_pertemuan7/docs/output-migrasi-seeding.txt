@@ -1,0 +1,28 @@
+(venv) $ alembic -c development.ini upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> efd73154c37b, create authors and books tables
+(venv) $ python -m bookstore_api.scripts.initialize_db
+Seeding selesai: 8 baris baru ditambahkan.
+(venv) $ alembic -c development.ini check
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+No new upgrade operations detected.
+$ psql -U postgres -d bookstore_api_db -c "\dt" -c "SELECT b.id, b.title, b.isbn, a.name AS author FROM books b JOIN authors a ON a.id = b.author_id;"
+              List of relations
+ Schema |      Name       | Type  |  Owner   
+--------+-----------------+-------+----------
+ public | alembic_version | table | postgres
+ public | authors         | table | postgres
+ public | books           | table | postgres
+(3 rows)
+
+ id |     title      |       isbn        |      author      
+----+----------------+-------------------+------------------
+  1 | Laskar Pelangi | 978-979-3062-79-1 | Andrea Hirata
+  2 | Sang Pemimpi   | 978-979-3062-92-0 | Andrea Hirata
+  3 | Bumi           | 978-602-03-0112-9 | Tere Liye
+  4 | Hujan          | 978-602-03-2478-4 | Tere Liye
+  5 | Clean Code     | 978-0-13-235088-4 | Robert C. Martin
+(5 rows)
+

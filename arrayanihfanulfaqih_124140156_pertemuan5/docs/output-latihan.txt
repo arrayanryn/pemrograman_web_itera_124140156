@@ -1,0 +1,124 @@
+PS ...\latihan> python 01_everything_is_object.py
+Tipe objek 'angka'        : <class 'int'> | Class: <class 'int'>
+Tipe objek 'pesan'        : <class 'str'> | Class: <class 'str'>
+Tipe objek 'daftar_nilai' : <class 'list'> | Class: <class 'list'>
+
+Manipulasi string via method class str:
+Versi Huruf Besar : PRAKTIKUM PEMROGRAMAN WEB ITERA
+Pecah Kata        : ['Praktikum', 'Pemrograman', 'Web', 'ITERA']
+
+Tipe objek fungsi 'salam' : <class 'function'>
+Identitas memori (id)     : 0x23d02bc75e0
+
+PS ...\latihan> python 01_procedural_vs_oop.py
+[Prosedural] Budi Santoso (121140001) - Teknik Informatika | IPK: 3.45
+[Prosedural] Budi Santoso (121140001) - Teknik Informatika | IPK: 3.75
+
+--- Eksekusi Paradigma OOP ---
+[OOP] Siti Rahma (121140002) - Teknik Informatika | IPK: 3.8
+IPK Siti Rahma berhasil diperbarui menjadi 3.92
+[OOP] Siti Rahma (121140002) - Teknik Informatika | IPK: 3.92
+
+PS ...\latihan> python 02_class_object.py
+Total mahasiswa awal: 0
+Total mahasiswa sekarang: 2
+[Ahmad Fadhil] Berhasil mengambil mata kuliah: Pemrograman Web
+[Ahmad Fadhil] Berhasil mengambil mata kuliah: Basis Data
+[Nabila Putri] Berhasil mengambil mata kuliah: Kecerdasan Buatan
+
+Matkul Ahmad Fadhil: ['Pemrograman Web', 'Basis Data']
+Matkul Nabila Putri: ['Kecerdasan Buatan']
+Predikat Ahmad Fadhil: Cumlaude / Sangat Memuaskan
+Predikat Nabila Putri: Memuaskan
+
+Cetak objek mhs1 langsung (memanggil __str__):
+Mahasiswa: Ahmad Fadhil (NIM: 121140001) | IPK: 3.72 | Kampus: Institut Teknologi Sumatera
+Representasi teknis mhs2 (memanggil __repr__):
+Mahasiswa(nama='Nabila Putri', nim='121140002', ipk=3.4)
+
+--- Modifikasi Atribut Class ---
+Kampus mhs1 setelah modifikasi: ITERA Kampus Mandiri
+Kampus mhs2 setelah modifikasi: ITERA Kampus Mandiri
+
+PS ...\latihan> python 03_inheritance.py
+--- Deskripsi Kendaraan ---
+Toyota Avanza Veloz (2023) [Mobil 5 Pintu, Tangki: 45.0L]
+Honda CBR250RR (2022) [Motor Sport 250cc]
+Hyundai Ioniq 5 (2024) [EV Baterai 72.6 kWh, Daya: 100.0%]
+
+--- Uji Coba Suara Klakson (Polymorphic Overriding) ---
+Avanza Veloz : Telolet! Telolet! (Klakson Mobil)
+CBR250RR    : Bip bip! (Klakson Motor)
+
+--- Perjalanan & Konsumsi Energi ---
+[Toyota] Menempuh perjalanan +120.5 km. Total Odo: 120.5 km
+Kapasitas tangki bensin akan meluap!
+[Honda CBR250RR] Melakukan atraksi wheelie satu roda!
+Baterai diisi ulang. Kapasitas daya: 100.0%
+
+--- Pemeriksaan Relasi Pewarisan (isinstance & issubclass) ---
+Apakah avanza adalah instance dari Mobil?    : True
+Apakah avanza adalah instance dari Kendaraan?: True
+Apakah cbr adalah instance dari Mobil?       : False
+Apakah Mobil subclass dari Kendaraan?        : True
+
+MRO MobilListrik: ['MobilListrik', 'Mobil', 'Kendaraan', 'KomponenBaterai', 'object']
+
+PS ...\latihan> python 04_encapsulation.py
+Nomor Rekening (Public) : 121-009-8871
+Pemilik Rekening (Prot) : Ahmad Fadhilah
+Saldo Rekening (@prop)  : Rp 500000.0
+Setor tunai Rp 250,000.00 sukses. Saldo saat ini: Rp 750,000.00
+Gagal: PIN Transaksi yang Anda masukkan salah!
+Tarik tunai Rp 100,000.00 berhasil. Sisa saldo: Rp 650,000.00
+Gagal: Saldo tidak mencukupi! (Saldo: Rp 650,000.00, Tarik: Rp 1,000,000.00)
+
+Validasi Tertangkap: Saldo rekening tidak boleh bernilai negatif!
+
+--- Uji Proteksi Private Attribute ---
+Akses langsung rek.__saldo GAGAL karena terlindungi (AttributeError)!
+Nilai via Name Mangling (rek._RekeningBank__saldo): Rp 650000.0
+
+=== MUTASI REKENING 121-009-8871 (Ahmad Fadhilah) ===
+ - Setor Tunai: +Rp 250,000.00
+ - Tarik Tunai: -Rp 100,000.00
+Saldo Akhir Terverifikasi: Rp 650,000.00
+
+
+PS ...\latihan> python 05_polymorphism.py
+
+================ PROSES CHECKOUT TAGIHAN Rp 320,000.00 ================
+
+Memproses opsi: Transfer Bank BCA...
+[Transfer Bank BCA] Tagihan: Rp 320,000.00 + Admin: Rp 4,000 = Total: Rp 324,000.00
+ -> Silakan transfer tepat ke Virtual Account: 880121140001
+
+Memproses opsi: E-Wallet GoPay...
+[E-Wallet GoPay] Pembayaran Rp 320,000.00 BERHASIL via akun 081234567890.
+ -> Selamat! Anda mendapatkan cashback Rp 16,000.00. Sisa saldo: Rp 180,000.00
+
+Memproses opsi: CryptoPayment...
+[Crypto Gateway] Mengonversi Rp 320,000.00 -> 20.00 USDT
+ -> Transaksi tercatat di blockchain untuk wallet 0x71C...b8... Success!
+
+--- Uji Operator Overloading Dompet ---
+Dompet 1 : Dompet(Andi): Rp 150,000.00
+Dompet 2 : Dompet(Budi): Rp 250,000.00
+Hasil d1 + d2 : Dompet(Andi & Budi): Rp 400,000.00
+Apakah saldo d1 == d2? : False
+
+PS ...\latihan> python 06_abstract_class.py
+--- 1. Uji Coba Kepatuhan Implementasi Shape ---
+[Persegi Panjang] Luas: 50.00 unit persegi | Keliling: 30.00 unit
+[Lingkaran] Luas: 153.94 unit persegi | Keliling: 43.98 unit
+
+--- 2. Pembuktian Enforcement Abstract Class ---
+Penolakan Python Terbukti: Can't instantiate abstract class Shape without an implementation for abstract methods 'keliling', 'luas'
+Penolakan Subclass Cacat: Can't instantiate abstract class SegitigaCacat without an implementation for abstract method 'keliling'
+
+--- 3. Uji Coba Interface Database Backend ---
+[PostgreSQL (psycopg2)] Terhubung ke postgresql://localhost:5432/paw_praktikum_db [OK]
+[PostgreSQL (psycopg2)] Menjalankan SQL: 'SELECT id, nama FROM mahasiswa;'
+Hasil Query Data: [{'id': 1, 'nama': 'Ahmad'}, {'id': 2, 'nama': 'Nabila'}]
+[PostgreSQL (psycopg2)] Koneksi database ditutup dengan aman.
+

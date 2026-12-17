@@ -1,0 +1,86 @@
+PS D:\pemrograman_web_itera_124140156\arrayanihfanulfaqih_124140156_pertemuan5\tugas_perpustakaan> python main.py
+
+======================================================================
+ 1. MENAMBAHKAN ITEM KE PERPUSTAKAAN
+======================================================================
+  [OK] Buku 'Laskar Pelangi' ditambahkan dengan ID B001
+  [OK] Buku 'Clean Code' ditambahkan dengan ID B002
+  [OK] Buku 'Python Crash Course' ditambahkan dengan ID B003
+  [OK] Majalah 'National Geographic Indonesia' ditambahkan dengan ID M001
+  [OK] Majalah 'Majalah Tempo' ditambahkan dengan ID M002
+  [OK] DVD 'Laskar Pelangi The Movie' ditambahkan dengan ID D001
+  [GAGAL] ID B001 sudah terdaftar.
+
+======================================================================
+ 2. MENAMPILKAN KATALOG
+======================================================================
+
+=== KATALOG LENGKAP - Perpustakaan ITERA ===
+  [B001] Buku     | Laskar Pelangi (2005) | Tersedia
+      Penulis: Andrea Hirata | ISBN: 978-979-3062-79-1 | 529 halaman
+  [B002] Buku     | Clean Code (2008) | Tersedia
+      Penulis: Robert C. Martin | ISBN: 978-0-13-235088-4 | 464 halaman
+  [B003] Buku     | Python Crash Course (2019) | Tersedia
+      Penulis: Eric Matthes | ISBN: 978-1-59327-928-8 | 544 halaman
+  [M001] Majalah  | National Geographic Indonesia (2026) | Tersedia
+      Edisi: Oktober 2026 | Penerbit: Kompas Gramedia
+  [M002] Majalah  | Majalah Tempo (2026) | Tersedia
+      Edisi: Edisi 45 | Penerbit: Tempo Media
+  [D001] DVD      | Laskar Pelangi The Movie (2008) | Tersedia
+      Sutradara: Riri Riza | Durasi: 125 menit
+Total: 6 item ditampilkan (6/6 tersedia)
+
+======================================================================
+ 3. MENCARI ITEM BERDASARKAN JUDUL ATAU ID
+======================================================================
+Cari 'laskar': 2 hasil
+   -> [B001] Buku     | Laskar Pelangi (2005) | Tersedia
+   -> [D001] DVD      | Laskar Pelangi The Movie (2008) | Tersedia
+Cari 'M002': 1 hasil
+   -> [M002] Majalah  | Majalah Tempo (2026) | Tersedia
+Cari 'python': 1 hasil
+   -> [B003] Buku     | Python Crash Course (2019) | Tersedia
+Cari 'tidak-ada': 0 hasil
+cari_berdasarkan_id('b002'): [B002] Buku     | Clean Code (2008) | Tersedia
+
+======================================================================
+ 4. PEMINJAMAN & STATUS KETERSEDIAAN
+======================================================================
+  [OK] Anggota Arrayan terdaftar (A01)
+  [OK] Anggota Nabila terdaftar (A02)
+  [OK] 'Laskar Pelangi' dipinjam Arrayan, maks 14 hari.
+  [OK] 'National Geographic Indonesia' dipinjam Arrayan, maks 7 hari.
+  [OK] 'Laskar Pelangi The Movie' dipinjam Nabila, maks 3 hari.
+  [GAGAL] 'Laskar Pelangi' sedang dipinjam oleh Arrayan.
+Status B001 -> is_dipinjam = True, peminjam = Arrayan
+
+=== ITEM TERSEDIA - Perpustakaan ITERA ===
+  [B002] Buku     | Clean Code (2008) | Tersedia
+      Penulis: Robert C. Martin | ISBN: 978-0-13-235088-4 | 464 halaman
+  [B003] Buku     | Python Crash Course (2019) | Tersedia
+      Penulis: Eric Matthes | ISBN: 978-1-59327-928-8 | 544 halaman
+  [M002] Majalah  | Majalah Tempo (2026) | Tersedia
+      Edisi: Edisi 45 | Penerbit: Tempo Media
+Total: 3 item ditampilkan (3/6 tersedia)
+
+======================================================================
+ 5. PENGEMBALIAN & DENDA (POLYMORPHISM hitung_denda)
+======================================================================
+  [OK] 'Laskar Pelangi' dikembalikan setelah 17 hari (terlambat 3 hari) -> denda Rp 3,000
+  [OK] 'National Geographic Indonesia' dikembalikan setelah 10 hari (terlambat 3 hari) -> denda Rp 1,500
+  [OK] 'Laskar Pelangi The Movie' dikembalikan setelah 40 hari (terlambat 37 hari) -> denda Rp 50,000
+Status B001 setelah kembali -> is_dipinjam = False
+
+Denda 5 hari per jenis item (satu pemanggilan, perilaku berbeda):
+   Buku    : Rp 5,000
+   Majalah : Rp 2,500
+   DVD     : Rp 10,000
+
+======================================================================
+ 6. BUKTI ENCAPSULATION & ABSTRACT CLASS
+======================================================================
+Instansiasi LibraryItem ditolak: Can't instantiate abstract class LibraryItem without an implementation for abstract methods 'durasi_pinjam_maks', 'get_detail', 'hitung_denda', 'kategori'
+is_dipinjam read-only: tidak bisa diubah langsung (AttributeError)
+Setter judul menolak nilai kosong: Judul item tidak boleh kosong!
+perpus.__koleksi private: tidak bisa diakses dari luar (AttributeError)
+Jumlah item via property: 6, tersedia: 6

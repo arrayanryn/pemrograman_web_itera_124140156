@@ -1,0 +1,35 @@
+PS ...\latihan> python latihan_buku.py
++------------------ KARTU BUKU ------------------+
+| Judul   : Laskar Pelangi
+| Penulis : Andrea Hirata
+| Harga   : Rp 95,000
+| Halaman : 529
++------------------------------------------------+
+Harga setelah diskon 20%: Rp 76,000
+len(buku) = 529 halaman
+
+PS ...\latihan> python latihan_karyawan.py
+Dewi Lestari (Backend Developer) gaji pokok: Rp 8,500,000
+Gaji bersih (pajak 5%): Rp 8,075,000
+Validasi setter: Gaji pokok tidak boleh di bawah UMR (Rp 3,200,000)
+Akses langsung k.__gaji_pokok ditolak (AttributeError)
+
+PS ...\latihan> python latihan_notifikasi.py
+[EMAIL]    -> mahasiswa@student.itera.ac.id : Kuliah hari ini dipindah ke daring karena cuaca ekstrem.
+[SMS]      -> mahasiswa : Kuliah hari ini dipindah ke daring karena cuaca ek
+[WHATSAPP] -> mahasiswa : *PENTING* Kuliah hari ini dipindah ke daring karena cuaca ekstrem.
+
+PS ...\latihan> python latihan_storage.py
+[LocalDisk] Disimpan 21 byte ke ./uploads/laporan.txt
+  Isi diunduh: Laporan praktikum PAW
+[Cloud] Upload 21 byte -> https://storage.cloud.example/paw-itera/laporan.txt
+  Isi diunduh: Laporan praktikum PAW
+Abstract class tidak bisa diinstansiasi: Can't instantiate abstract class FileStorage without an implementation for abstract methods 'download_file', 'upload_file'
+
+PS ...\latihan> python latihan_truk.py
+Berhasil memuat 6 ton. Muatan sekarang 6.0 ton
+Gagal memuat 5 ton: melebihi kapasitas (sisa ruang 4.0 ton)
+Berhasil memuat 3.5 ton. Muatan sekarang 9.5 ton
+Hino Ranger (2021) [Truk Kargo, Muatan: 9.5/10 ton]
+Toooot! Toooot! (Klakson Truk)
+

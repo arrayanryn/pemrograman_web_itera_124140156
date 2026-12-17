@@ -4,9 +4,9 @@
 
 | | |
 | --- | --- |
-| **Nama** | Arrayan Ihsanul Faqih |
+| **Nama** | Arrayan Ihfanul Faqih |
 | **NIM** | 124140156 |
-| **Kelas** | Praktikum Pemrograman Web |
+| **Kelas** | RA |
 
 ## 📝 Deskripsi Aplikasi
 

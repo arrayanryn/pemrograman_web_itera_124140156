@@ -4,9 +4,9 @@
 
 | | |
 | --- | --- |
-| **Nama** | Arrayan Ihsanul Faqih |
+| **Nama** | Arrayan Ihfanul Faqih |
 | **NIM** | 124140156 |
-| **Kelas** | Praktikum Pemrograman Web |
+| **Kelas** | RA |
 
 Repositori ini berisi seluruh latihan hands-on materi Pertemuan 5 (Python OOP)
 dan tugas **Sistem Manajemen Perpustakaan Sederhana**.

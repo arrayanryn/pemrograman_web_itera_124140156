@@ -4,9 +4,9 @@
 
 | | |
 | --- | --- |
-| **Nama** | Arrayan Ihsanul Faqih |
+| **Nama** | Arrayan Ihfanul Faqih |
 | **NIM** | 124140156 |
-| **Kelas** | Praktikum Pemrograman Web |
+| **Kelas** | RA |
 
 Repositori ini berisi pengerjaan tugas praktikum Pertemuan 4 (Python Dasar)
 yang menguji pemahaman mengenai: **variabel, struktur kendali (if-elif-else
